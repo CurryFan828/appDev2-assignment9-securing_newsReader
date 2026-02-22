@@ -1,5 +1,16 @@
+import { useAuth } from '../context/AuthContext';
+import { useArticles } from '../context/ArticlesContext';
+import { Navigate } from 'react-router-dom';
+
 function AdminPage() {
-  // Check if a user is an admin and return all users' saved articles if they are. Redirect them to home if not.
+  const { user, isAdmin } = useAuth();
+  const { getAllUserArticles } = useArticles();
+
+  // Redirect non-admin users to home
+  if (!user || !isAdmin()) return <Navigate to="/" />;
+
+  // Get all users' saved articles
+  const allUserArticles = getAllUserArticles();
 
   return (
     <div>
@@ -71,6 +82,6 @@ function AdminPage() {
       )}
     </div>
   );
-};
+}
 
 export default AdminPage;

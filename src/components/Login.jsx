@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
@@ -9,10 +9,21 @@ function Login() {
   const [selectedRole, setSelectedRole] = useState('regular');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
+
+  // Get the page they tried to access, or default to home
+  const from = location.state?.from || '/';
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Validation and login logic...
+    login(username, password, role);
+
+    // Redirect to where they came from
+    navigate(from, { replace: true });
+
     setError('');
 
     // Basic validation

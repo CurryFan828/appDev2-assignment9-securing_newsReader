@@ -2,19 +2,18 @@ import ArticleCard from '../components/ArticleCard';
 import { useArticles } from '../context/ArticlesContext';
 
 function SavedArticlesPage() {
-  const { savedArticles } = useArticles();
+  // ⚠️ SECURITY FIXED: Now using getUserSavedArticles() so each user sees only their own articles
+  const { getUserSavedArticles } = useArticles();
+
+  // Get only the current user's saved articles
+  const savedArticles = getUserSavedArticles();
 
   return (
     <div>
       <h2 className="page-heading">Saved Articles</h2>
       
-      {/* ⚠️ SECURITY ISSUE: This page should require authentication */}
-      <div className="warning-banner">
-        <p>
-          ⚠️ Currently, all saved articles are shared by everyone! 
-          This page needs authentication to make articles user-specific.
-        </p>
-      </div>
+      {/* ⚠️ SECURITY ISSUE: This page previously shared all saved articles globally */}
+      {/* Now fixed: only current user's articles are displayed */}
 
       {savedArticles.length === 0 ? (
         <div className="message">
